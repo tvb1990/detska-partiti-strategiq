@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Стратегия за растеж – Детска Парти Агенция</title>
+<style>
+  :root {
+    --primary: #6C3A8A;
+    --accent: #FF6B6B;
+    --gold: #F5A623;
+    --bg: #FFF8F0;
+    --card: #FFFFFF;
+    --text: #2D2D2D;
+    --muted: #6B6B6B;
+    --border: #E8DFF5;
+    --success: #2ECC71;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  .cover {
+    background: linear-gradient(135deg, #6C3A8A 0%, #9B59B6 40%, #E85D75 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 24px 50px;
+    border-radius: 0 0 40px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: "🎈🎉🎂🎁✨🦄🎪🎭🎨";
+    position: absolute;
+    top: 10px; left: 0; right: 0;
+    font-size: 28px;
+    opacity: 0.25;
+    letter-spacing: 12px;
+    white-space: nowrap;
+    animation: float 20s linear infinite;
+  }
+  @keyframes float { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .cover h1 { font-size: 34px; font-weight: 800; position: relative; z-index: 1; margin-bottom: 8px; }
+  .cover .subtitle { font-size: 18px; opacity: 0.9; position: relative; z-index: 1; font-weight: 400; }
+  .cover .date { margin-top: 16px; font-size: 14px; opacity: 0.7; position: relative; z-index: 1; }
+
+  .container { max-width: 780px; margin: 0 auto; padding: 0 20px 60px; }
+
+  .toc {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-top: -30px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 30px rgba(108,58,138,0.12);
+    border: 1px solid var(--border);
+  }
+  .toc h3 { color: var(--primary); margin-bottom: 16px; font-size: 18px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 6px; font-size: 15px; }
+  .toc li a { color: var(--primary); text-decoration: none; }
+  .toc li a:hover { text-decoration: underline; }
+
+  section {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-top: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  section h2 {
+    font-size: 22px;
+    color: var(--primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  section h2 .icon { font-size: 28px; }
+  section h3 {
+    font-size: 17px;
+    color: #4A235A;
+    margin: 18px 0 8px;
+  }
+  section p { margin-bottom: 12px; color: #3A3A3A; }
+  section ul, section ol { padding-left: 20px; margin-bottom: 14px; }
+  section li { margin-bottom: 6px; font-size: 15px; }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #FFF8F0, #FDEBD0);
+    border-left: 4px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 0 12px 12px 0;
+    margin: 16px 0;
+    font-weight: 500;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .stat-card {
+    background: linear-gradient(135deg, #F9F0FF, #EDE0F5);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+  }
+  .stat-card .num { font-size: 28px; font-weight: 800; color: var(--primary); }
+  .stat-card .label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  .phase-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .phase-foundation { background: #E8F8F5; color: #1ABC9C; }
+  .phase-growth { background: #FFF3CD; color: #F39C12; }
+  .phase-scale { background: #FDE8F0; color: #E74C3C; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #F9F0FF;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  tr:hover td { background: #FFFAF5; }
+
+  .checklist li { list-style: none; padding-left: 28px; position: relative; }
+  .checklist li::before { content: "☐"; position: absolute; left: 0; font-size: 18px; color: var(--primary); }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .pricing-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+  }
+  .pricing-card.featured {
+    border-color: var(--accent);
+    background: #FFF5F5;
+    transform: scale(1.02);
+  }
+  .pricing-card .tier { font-weight: 800; font-size: 18px; color: var(--primary); }
+  .pricing-card .price { font-size: 32px; font-weight: 800; color: var(--accent); margin: 8px 0; }
+  .pricing-card .desc { font-size: 13px; color: var(--muted); }
+
+  .footer-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 32px;
+    padding: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .cover h1 { font-size: 26px; }
+    section { padding: 20px 16px; }
+    .stat-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ COVER ═══════════ -->
+<div class="cover">
+  <h1>🚀 Стратегия за Растеж</h1>
+  <div class="subtitle">Детска Парти Агенция – Рождени Дни & Празници</div>
+  <div class="date">Август 2026</div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════ СЪДЪРЖАНИЕ ═══════════ -->
+<div class="toc">
+  <h3>📋 Съдържание</h3>
+  <ol>
+    <li><a href="#s1">Къде сме сега – диагностика</a></li>
+    <li><a href="#s2">Позициониране & уникално предложение</a></li>
+    <li><a href="#s3">Идеалният клиент – портрет</a></li>
+    <li><a href="#s4">Пакетиране & ценообразуване</a></li>
+    <li><a href="#s5">Канали за привличане на клиенти</a></li>
+    <li><a href="#s6">Реферална система – растеж чрез доверие</a></li>
+    <li><a href="#s7">Партньорства & B2B канали</a></li>
+    <li><a href="#s8">Задържане & повторни клиенти</a></li>
+    <li><a href="#s9">90-дневен план за действие</a></li>
+    <li><a href="#s10">KPI – как мерим успеха</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════ 1. ДИАГНОСТИКА ═══════════ -->
+<section id="s1">
+  <h2><span class="icon">🔍</span> 1. Къде сме сега</h2>
+  <p>Преди да строим план, нека направим бърза диагностика. Отбележи кое е вярно за твоята агенция <strong>в момента</strong>:</p>
+
+  <div class="stat-row">
+    <div class="stat-card"><div class="num">📅</div><div class="label">Брой партита/месец</div></div>
+    <div class="stat-card"><div class="num">⭐</div><div class="label">Google / FB рейтинг</div></div>
+    <div class="stat-card"><div class="num">💰</div><div class="label">Среден чек (лв)</div></div>
+    <div class="stat-card"><div class="num">🔄</div><div class="label">Повторни клиенти %</div></div>
+  </div>
+
+  <h3>Чеклист – текущо състояние</h3>
+  <ul class="checklist">
+    <li>Имам Facebook страница с редовно съдържание</li>
+    <li>Имам Instagram с поне 3 публикации/седмица</li>
+    <li>Google Business Profile e оптимизиран с отзиви</li>
+    <li>Имам собствен сайт (или landing page) с онлайн заявка</li>
+    <li>Имам поне 3 различни ценови пакета</li>
+    <li>Имам реферална/препоръчителна програма</li>
+    <li>Правя платена реклама (FB/Google Ads)</li>
+    <li>Работя с поне 2 партньора (зали, градини, кафенета)</li>
+    <li>Събирам база с клиенти (email/телефон)</li>
+    <li>Имам професионални снимки и видео от партита</li>
+  </ul>
+
+  <div class="highlight-box">
+    💡 <strong>Правило:</strong> Всичко, което не си отбелязал/а, става приоритет в плана по-долу.
+  </div>
+</section>
+
+<!-- ═══════════ 2. ПОЗИЦИОНИРАНЕ ═══════════ -->
+<section id="s2">
+  <h2><span class="icon">🎯</span> 2. Позициониране & Уникално Предложение</h2>
+
+  <p>Родителите не купуват "парти" – те купуват <strong>безценни спомени без стрес</strong>. Твоята задача е да формулираш какво те прави различна.</p>
+
+  <h3>Примери за уникално предложение (USP):</h3>
+
+  <div class="highlight-box">
+    <strong>✨ Вариант А:</strong> "Единствената парти агенция, която идва с <em>готова тематична програма</em> – ти само казваш коя тема, ние носим всичко."
+  </div>
+  <div class="highlight-box">
+    <strong>✨ Вариант Б:</strong> "Парти, от което родителят си тръгва <em>отпочинал</em> – ние водим децата от А до Я, ти пиеш кафе с приятели."
+  </div>
+  <div class="highlight-box">
+    <strong>✨ Вариант В:</strong> "30 тематични партита, 0 главоболия – избираш, плащаш, забравяш. Ние помним всичко."
+  </div>
+
+  <h3>Упражнение: Дефинирай своето USP</h3>
+  <ul>
+    <li>Кое правиш <strong>по-добре от всички</strong>?</li>
+    <li>Какво казват клиентите ти като комплимент най-често?</li>
+    <li>Коя е едната дума, с която искаш да те запомнят?</li>
+  </ul>
+</section>
+
+<!-- ═══════════ 3. ИДЕАЛЕН КЛИЕНТ ═══════════ -->
+<section id="s3">
+  <h2><span class="icon">👨‍👩‍👧</span> 3. Идеалният клиент – портрет</h2>
+
+  <p>Не всеки родител е твой клиент. Насочи се към този, който <strong>оценява стойността</strong>, а не само цената.</p>
+
+  <table>
+    <tr><th>Характеристика</th><th>Описание</th></tr>
+    <tr><td>Възраст</td><td>28–42 години, родители на деца 3–12 г.</td></tr>
+    <tr><td>Доход</td><td>Среден до висок; домакинства с 3000+ лв/месец</td></tr>
+    <tr><td>Болка</td><td>"Нямам време да организирам", "Не знам как да ангажирам 15 деца", "Искам да е специално"</td></tr>
+    <tr><td>Поведение</td><td>Активен в Instagram/Facebook; следва родителски групи; търси препоръки от приятели</td></tr>
+    <tr><td>Ценности</td><td>Качество пред количество; готов е да плати за удобство и преживяване</td></tr>
+  </table>
+
+  <div class="highlight-box">
+    🎯 <strong>Таргетинг за реклами:</strong> Жени 28–42, интереси: "детски рожден ден", "парти организация", "детски празник", родителски групи, локация: твоят град + 20 км.
+  </div>
+</section>
+
+<!-- ═══════════ 4. ПАКЕТИРАНЕ ═══════════ -->
+<section id="s4">
+  <h2><span class="icon">💎</span> 4. Пакетиране & Ценообразуване</h2>
+
+  <p>Три нива = три типа клиенти. Не оставяй пари на масата – винаги предлагай <strong>следващото ниво</strong>.</p>
+
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="tier">🎈 Базов</div>
+      <div class="price">199 лв</div>
+      <div class="desc">1 аниматор за 2 ч.<br>Балони + игри<br>До 10 деца</div>
+    </div>
+    <div class="pricing-card featured">
+      <div class="tier">🌟 Стандартен</div>
+      <div class="price">399 лв</div>
+      <div class="desc">2 аниматора за 3 ч.<br>Тематична украса<br>Шоу програма<br>До 20 деца<br>🎁 Подарък за рожденика</div>
+    </div>
+    <div class="pricing-card">
+      <div class="tier">👑 VIP</div>
+      <div class="price">699 лв</div>
+      <div class="desc">Всичко от Стандартен<br>+ Фотограф (100 снимки)<br>+ Торта по поръчка<br>+ Лут балони<br>+ Видео клип 60 сек</div>
+    </div>
+  </div>
+
+  <h3>Добавки (upsell при заявка):</h3>
+  <ul>
+    <li>🎂 Торта по поръчка – <strong>+60–120 лв</strong></li>
+    <li>📸 Професионален фотограф – <strong>+100 лв</strong></li>
+    <li>🎥 Видео репортаж – <strong>+150 лв</strong></li>
+    <li>🎨 Работилница (слайм, рисуване, наука) – <strong>+80 лв</strong></li>
+    <li>🎪 Надуваем замък – <strong>+120 лв</strong></li>
+    <li>🍿 Машина за пуканки / захарен памук – <strong>+70 лв</strong></li>
+    <li>🎁 Персонализирани подаръци за гостите – <strong>+10 лв/дете</strong></li>
+  </ul>
+</section>
+
+<!-- ═══════════ 5. КАНАЛИ ЗА ПРИВЛИЧАНЕ ═══════════ -->
+<section id="s5">
+  <h2><span class="icon">📣</span> 5. Канали за привличане на клиенти</h2>
+
+  <h3>🥇 Канал #1: Facebook & Instagram Ads (ПЛАТЕН)</h3>
+  <p><strong>Бюджет за старт:</strong> 200–400 лв/месец</p>
+  <ul>
+    <li>Кампания 1: "Рожден ден без стрес" – видео/карусел на доволни деца → заявка</li>
+    <li>Кампания 2: "Празнуваш този месец?" – ретаргетинг към посетили сайта</li>
+    <li>Кампания 3: Оферта за ранно записване – "Запиши сега, получи -10%"</li>
+    <li>Формат: Reels & Stories (15–30 сек видеа) > статични снимки</li>
+  </ul>
+
+  <h3>🥈 Канал #2: Органично съдържание (БЕЗПЛАТНО)</h3>
+  <ul>
+    <li><strong>3 Reels/седмица</strong> – зад кулисите, деца се забавляват, бързи DIY идеи</li>
+    <li><strong>2 статични публикации/седмица</strong> – тематични идеи, отзиви, снимки от партита</li>
+    <li><strong>Stories всеки ден</strong> – анкети, въпроси, "познай темата"</li>
+    <li><strong>Pin в родителски Facebook групи</strong> – 1 път/седмица полезен пост (не рекламен!)</li>
+  </ul>
+
+  <h3>🥉 Канал #3: Google Business Profile (ЛОКАЛНО SEO)</h3>
+  <ul>
+    <li>100% попълнен профил – снимки, работно време, услуги</li>
+    <li>Минимум 20+ отзива с 5⭐ (помоли всеки доволен клиент!)</li>
+    <li>Отговаряй на ВСЕКИ отзив в рамките на 24 часа</li>
+    <li>Публикувай Google Posts 1x/седмично (оферти, новини)</li>
+  </ul>
+
+  <h3>📌 Канал #4: TikTok</h3>
+  <ul>
+    <li>1 TikTok/ден – "Трансформация на стая за 60 секунди", "5 игри за детско парти"</li>
+    <li>Хаштагове: #детскоparti #рожденден #kidsbirthday #partyideas</li>
+    <li>Трендове: скачай на trending звуци с твоя контекст</li>
+  </ul>
+
+  <h3>📌 Канал #5: Email & SMS маркетинг</h3>
+  <ul>
+    <li>Събери база: всеки направил запитване → влиза в списък</li>
+    <li>2 имейла/месец: идеи за парти, нова тема, специална оферта</li>
+    <li>1 SMS 2 седмици преди рождения ден на детето (ако имаш датата)</li>
+  </ul>
+
+</section>
+
+<!-- ═══════════ 6. РЕФЕРАЛНА СИСТЕМА ═══════════ -->
+<section id="s6">
+  <h2><span class="icon">🔗</span> 6. Реферална система – растеж чрез доверие</h2>
+
+  <p>Препоръката от приятел е <strong>най-евтиният и най-качествен клиент</strong>. Направи я системна.</p>
+
+  <h3>Модел "Доведи приятел – спечелете и двамата"</h3>
+
+  <table>
+    <tr><th>Кой</th><th>Какво получава</th></tr>
+    <tr><td>Препоръчалият</td><td><strong>10% отстъпка</strong> от следващо парти ИЛИ <strong>безплатна добавка</strong> (торта/фотограф)</td></tr>
+    <tr><td>Новият клиент</td><td><strong>5% отстъпка</strong> от първо парти при споменаване на името на препоръчалия</td></tr>
+  </table>
+
+  <h3>Как да го автоматизираш:</h3>
+  <ul>
+    <li>След всяко успешно парти → изпрати линк/код за препоръка</li>
+    <li>Създай "Реферална карта" – физическа или дигитална</li>
+    <li>Всяка 3-та успешна препоръка → <strong>безплатен ъпгрейд до VIP</strong></li>
+  </ul>
+
+  <div class="highlight-box">
+    🔥 <strong>Супер идея:</strong> "Парти Посланик" – избери 3–5 супер-доволни майки, дай им безплатно парти срещу 3 видеа за Instagram + 2 препоръки.
+  </div>
+</section>
+
+<!-- ═══════════ 7. ПАРТНЬОРСТВА ═══════════ -->
+<section id="s7">
+  <h2><span class="icon">🤝</span> 7. Партньорства & B2B канали</h2>
+
+  <p>Не търси клиенти сам/а – нека партньорите ти ги довеждат.</p>
+
+  <h3>Типове партньорства:</h3>
+
+  <table>
+    <tr><th>Партньор</th><th>Модел</th><th>Как печелят те</th></tr>
+    <tr>
+      <td>🎠 Детски игрални центрове</td>
+      <td>Ти си официален парти доставчик; те препоръчват теб</td>
+      <td>15% комисионна от всяко парти ИЛИ ти плащаш месечен наем за "прозорец"</td>
+    </tr>
+    <tr>
+      <td>🏫 Детски градини / училища</td>
+      <td>Правиш безплатно 30-мин шоу за празник на градината; раздаваш визитки</td>
+      <td>Безплатно шоу + отстъпка за персонала</td>
+    </tr>
+    <tr>
+      <td>🎂 Сладкарници за торти</td>
+      <td>Кръстосана препоръка – ти препоръчваш тях, те – теб</td>
+      <td>Взаимна реферална отстъпка</td>
+    </tr>
+    <tr>
+      <td>📸 Детски фотографи</td>
+      <td>Пакетна оферта "Парти + Фото" на обща цена</td>
+      <td>Разделяне на приходите 70/30</td>
+    </tr>
+    <tr>
+      <td>☕ Семейни ресторанти / кафенета</td>
+      <td>Ти водиш неделна "Детска забава" 2 ч. → те продават храна и напитки</td>
+      <td>Ресторантът плаща фиксирана такса ИЛИ % от оборота</td>
+    </tr>
+  </table>
+
+  <div class="highlight-box">
+    💡 <strong>Бърза победа:</strong> Обади се утре на 3 игрални центъра и предложи безплатно демо парти в техния обект. След това обсъдете комисионна.
+  </div>
+</section>
+
+<!-- ═══════════ 8. ЗАДЪРЖАНЕ ═══════════ -->
+<section id="s8">
+  <h2><span class="icon">💛</span> 8. Задържане & Повторни клиенти</h2>
+
+  <p>Привлечен клиент струва <strong>5–7 пъти повече</strong> от задържан. Направи така, че да се върнат.</p>
+
+  <h3>Програма "Рожден Ден – Всяка Година"</h3>
+  <ul>
+    <li><strong>Ден след партито:</strong> SMS/email с благодарност + 3 снимки (превю)</li>
+    <li><strong>1 седмица след:</strong> Линк към галерия + молба за отзив в Google</li>
+    <li><strong>6 месеца след:</strong> "Здравей! Вече мислиш ли за следващия рожден ден?"</li>
+    <li><strong>2 седмици преди следващия р.д.:</strong> Персонална оферта с 10% отстъпка за ранно записване</li>
+  </ul>
+
+  <h3>Лоялна карта</h3>
+  <ul>
+    <li>3 партита = безплатна добавка (торта или фотограф)</li>
+    <li>5 партита = 50% отстъпка от VIP пакет</li>
+    <li>"Семеен абонамент": 3 деца × 3 години = фиксирана цена с 20% намаление</li>
+  </ul>
+</section>
+
+<!-- ═══════════ 9. 90-ДНЕВЕН ПЛАН ═══════════ -->
+<section id="s9">
+  <h2><span class="icon">📅</span> 9. 90-дневен план за действие</h2>
+
+  <!-- ФАЗА 1 -->
+  <h3><span class="phase-badge phase-foundation">Фаза 1</span> Дни 1–30: Фундамент</h3>
+  <table>
+    <tr><th>#</th><th>Действие</th><th>Краен срок</th></tr>
+    <tr><td>1</td><td>Дефинирай USP (от секция 2) и го сложи във всички профили</td><td>Ден 3</td></tr>
+    <tr><td>2</td><td>Създай/обнови 3-те ценови пакета с ясни граници</td><td>Ден 5</td></tr>
+    <tr><td>3</td><td>Оптимизирай Google Business Profile – снимки, описание, услуги</td><td>Ден 7</td></tr>
+    <tr><td>4</td><td>Събери 10 отзива от минали клиенти (звънни/пиши им!)</td><td>Ден 10</td></tr>
+    <tr><td>5</td><td>Направи 10 професионални снимки + 3 видеа от партита</td><td>Ден 12</td></tr>
+    <tr><td>6</td><td>Пусни първата Facebook/Instagram реклама (бюджет 100 лв тест)</td><td>Ден 14</td></tr>
+    <tr><td>7</td><td>Свържи се с 3 игрални центъра за партньорство</td><td>Ден 20</td></tr>
+    <tr><td>8</td><td>Създай реферална програма и я обяви на стари клиенти</td><td>Ден 25</td></tr>
+    <tr><td>9</td><td>Започни TikTok – 1 видео на ден</td><td>Ден 1–30</td></tr>
+  </table>
+
+  <!-- ФАЗА 2 -->
+  <h3><span class="phase-badge phase-growth">Фаза 2</span> Дни 31–60: Ускорение</h3>
+  <table>
+    <tr><th>#</th><th>Действие</th><th>Краен срок</th></tr>
+    <tr><td>10</td><td>Анализирай рекламните резултати; увеличи бюджета на печелившите</td><td>Ден 35</td></tr>
+    <tr><td>11</td><td>Пусни "Парти посланик" програма – избери 3 майки</td><td>Ден 38</td></tr>
+    <tr><td>12</td><td>Сключи поне 1 партньорство с игрален център (реално работещо)</td><td>Ден 42</td></tr>
+    <tr><td>13</td><td>Създай email/SMS автоматизация за последващи действия</td><td>Ден 45</td></tr>
+    <tr><td>14</td><td>Пусни "Ранна оферта" за Коледни партита</td><td>Ден 50</td></tr>
+    <tr><td>15</td><td>Направи Google Ads кампания за "детско парти [твоят град]"</td><td>Ден 55</td></tr>
+  </table>
+
+  <!-- ФАЗА 3 -->
+  <h3><span class="phase-badge phase-scale">Фаза 3</span> Дни 61–90: Мащабиране</h3>
+  <table>
+    <tr><th>#</th><th>Действие</th><th>Краен срок</th></tr>
+    <tr><td>16</td><td>Наеми втори екип/аниматор, ако обемът го изисква</td><td>Ден 65</td></tr>
+    <tr><td>17</td><td>Разшири географския обхват с +15 км</td><td>Ден 68</td></tr>
+    <tr><td>18</td><td>Пусни тематични пакети за Коледа + Нова Година</td><td>Ден 70</td></tr>
+    <tr><td>19</td><td>Оптимизирай цените спрямо търсенето (динамично ценообразуване)</td><td>Ден 75</td></tr>
+    <tr><td>20</td><td>Изготви план за следващите 90 дни на база резултати</td><td>Ден 85</td></tr>
+    <tr><td>21</td><td>Празнувай! 🎉</td><td>Ден 90</td></tr>
+  </table>
+
+</section>
+
+<!-- ═══════════ 10. KPI ═══════════ -->
+<section id="s10">
+  <h2><span class="icon">📊</span> 10. KPI – Как мерим успеха</h2>
+
+  <p>Какво следим всеки месец. Без цифри = без растеж.</p>
+
+  <table>
+    <tr><th>Метрика</th><th>Текуща стойност</th><th>Цел (90 дни)</th></tr>
+    <tr><td>Брой запитвания/месец</td><td>____</td><td>+50%</td></tr>
+    <tr><td>Брой реализирани партита/месец</td><td>____</td><td>+40%</td></tr>
+    <tr><td>Среден чек (лв)</td><td>____</td><td>+25%</td></tr>
+    <tr><td>% повторни клиенти</td><td>____</td><td>>30%</td></tr>
+    <tr><td>% клиенти от реферали</td><td>____</td><td>>20%</td></tr>
+    <tr><td>Google рейтинг</td><td>____</td><td>4.8+ ⭐</td></tr>
+    <tr><td>Брой отзиви в Google</td><td>____</td><td>>30</td></tr>
+    <tr><td>CPA (цена за привлечен клиент)</td><td>____</td><td><15% от средния чек</td></tr>
+    <tr><td>Instagram последователи</td><td>____</td><td>+100%</td></tr>
+    <tr><td>Месечен приход</td><td>____</td><td>+50%</td></tr>
+  </table>
+
+  <div class="highlight-box">
+    📈 <strong>Съвет:</strong> Създай прост Google Sheet с тези метрики. Обновявай го на 1-во число всеки месец. За 5 минути ще знаеш дали растеш или не.
+  </div>
+</section>
+
+<!-- ═══════════ БОНУС ═══════════ -->
+<section>
+  <h2><span class="icon">🎁</span> Бонус: 5 идеи за незабавни продажби</h2>
+  <ol>
+    <li><strong>"Парти в кутия"</strong> – продай готов комплект (украса + игри + плейлист) за 49 лв на родители, които искат сами да водят партито.</li>
+    <li><strong>"Мини парти"</strong> – 1 час, 1 аниматор, до 6 деца, 99 лв. Перфектно за делничен рожден ден.</li>
+    <li><strong>"Подарък ваучер"</strong> – Продавай ваучери за парти като подарък от роднини/приятели.</li>
+    <li><strong>"Детска забава в ресторант"</strong> – Всяка неделя 11:00–13:00, фиксирана такса от заведението.</li>
+    <li><strong>Безплатна PDF книга "10 игри за незабравим рожден ден"</strong> – събира email-и, после продавай.</li>
+  </ol>
+</section>
+
+<!-- ═══════════ ФУТЪР ═══════════ -->
+<div class="footer-note">
+  🎈 Създадено специално за твоята агенция | Август 2026<br>
+  <small>Този план е жив документ – адаптирай го според резултатите.</small>
+</div>
+
+</div>
+</body>
+</html>
